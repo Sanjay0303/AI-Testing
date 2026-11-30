@@ -33,6 +33,9 @@ ${f.errorMessage}
 
 Stack frames (project code only):
 ${frames}
+
+Test code around the failing line:
+${f.codeSnippet || '(not available)'}
 </failure>
 
 Classify this failure.`;

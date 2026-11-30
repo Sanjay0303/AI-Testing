@@ -54,7 +54,7 @@ Model: defaults to `claude-sonnet-5-5`. Override with `CLAUDE_MODEL` (check the 
 ## Design decisions
 
 - **Structured output, validated.** The model must reply with JSON, which is checked against a Zod schema. An invalid reply gets one retry that includes the validation error. After that the failure is shown as "not triaged" instead of crashing the pipeline.
-- **Small, cleaned input.** Colour codes are stripped, stack traces keep only project frames (max 6), messages are capped at 2,000 characters and local paths are shortened. This keeps cost and noise down and avoids sending machine-specific data.
+- **Small, cleaned input.** Colour codes are stripped, stack traces keep only project frames (max 6), messages are capped at 2,000 characters, and a short code snippet around the failing line is included (as an engineer would look at it). Local absolute paths (including Windows usernames and folders) are removed before anything is sent. This keeps cost and noise down and avoids sending machine-specific data.
 - **Failure text is treated as untrusted.** The system prompt tells the model to ignore instructions inside error messages (error text can contain page content).
 - **Labels stay out of the prompt.** The expected categories live in `eval/expected.json` only, so the evaluation is not contaminated.
 - **Never fails the build.** Triage problems (API error, bad JSON) are reported per test. The job summary is still written.

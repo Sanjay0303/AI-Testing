@@ -85,3 +85,7 @@ test('markdown report escapes pipes and handles untriaged rows', async () => {
   assert.match(md, /3 more were skipped/);
   assert.match(renderMarkdown([], { model: 'x', skipped: 0 }), /No failed tests/);
 });
+
+test('prompt includes the test code snippet', () => {
+  assert.match(buildUserPrompt(failure), /Test code around the failing line:/);
+});

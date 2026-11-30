@@ -20,6 +20,7 @@ export interface FailedTest {
   durationMs: number;
   errorMessage: string;
   stackFrames: string[]; // cleaned, project-only frames
+  codeSnippet: string; // few lines of test code around the failing line (from Playwright)
   attachments: string[]; // names only, e.g. "trace", "screenshot"
 }
 

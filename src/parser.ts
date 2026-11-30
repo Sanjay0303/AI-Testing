@@ -5,11 +5,27 @@ import type { FailedTest } from './types.js';
 const ANSI = /\u001b\[[0-9;]*m/g;
 export const stripAnsi = (s = ''): string => s.replace(ANSI, '');
 
+/**
+ * Removes the absolute project path (Windows or POSIX style) so local usernames and
+ * folder names are never sent to the API. Exported for testing.
+ */
+export function scrubPaths(text: string, cwd: string = process.cwd()): string {
+  const variants = new Set([
+    `${cwd}\\`,
+    `${cwd}/`,
+    `${cwd.replaceAll('\\', '/')}/`,
+  ]);
+  let out = text;
+  for (const v of variants) out = out.replaceAll(v, '');
+  return out;
+}
+
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_FRAMES = 6;
+const MAX_SNIPPET_CHARS = 900;
 
 // Minimal shape of Playwright's JSON reporter output (only what we read).
-interface PwError { message?: string; stack?: string }
+interface PwError { message?: string; stack?: string; snippet?: string }
 interface PwResult { status: string; duration: number; error?: PwError; errors?: PwError[]; attachments?: { name: string }[] }
 interface PwTest { projectName: string; status: 'expected' | 'unexpected' | 'flaky' | 'skipped'; results: PwResult[] }
 interface PwSpec { title: string; file: string; line: number; tests: PwTest[] }
@@ -46,8 +62,9 @@ function walk(suite: PwSuite, parents: string[], out: FailedTest[]): void {
         status: test.status === 'flaky' ? 'flaky' : 'failed',
         retries: Math.max(0, test.results.length - 1),
         durationMs: failedResult.duration,
-        errorMessage: truncate(stripAnsi(err?.message ?? 'No error message captured'), MAX_MESSAGE_CHARS),
+        errorMessage: truncate(scrubPaths(stripAnsi(err?.message ?? 'No error message captured')), MAX_MESSAGE_CHARS),
         stackFrames: cleanStack(err?.stack),
+        codeSnippet: truncate(scrubPaths(stripAnsi(err?.snippet ?? '')).trimEnd(), MAX_SNIPPET_CHARS),
         attachments: (failedResult.attachments ?? []).map((a) => a.name),
       });
     }
@@ -63,10 +80,8 @@ function pickFailedResult(test: PwTest): PwResult | undefined {
 }
 
 function cleanStack(stack?: string): string[] {
-  const root = `${process.cwd()}/`;
-  return stripAnsi(stack ?? '')
-    .replaceAll(root, '') // keep frames short and avoid sending local machine paths
-    .split('\n')
+  return scrubPaths(stripAnsi(stack ?? ''))
+    .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.startsWith('at ') && !l.includes('node_modules'))
     .slice(0, MAX_FRAMES);

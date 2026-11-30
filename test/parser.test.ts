@@ -39,3 +39,25 @@ test('flaky test uses its first failing attempt', () => {
   assert.ok(f);
   assert.ok(f.errorMessage.length > 0);
 });
+
+import { scrubPaths } from '../src/parser.js';
+
+test('scrubPaths removes a Windows project path (backslashes)', () => {
+  const cwd = 'C:\\Users\\someone\\Downloads\\proj';
+  const text = 'at C:\\Users\\someone\\Downloads\\proj\\e2e\\broken.spec.ts:12:38';
+  const out = scrubPaths(text, cwd);
+  assert.equal(out, 'at e2e\\broken.spec.ts:12:38');
+  assert.ok(!out.includes('someone'));
+});
+
+test('scrubPaths handles forward-slash variants of a Windows path and POSIX paths', () => {
+  assert.equal(scrubPaths('at C:/Users/someone/proj/e2e/a.spec.ts:1:1', 'C:\\Users\\someone\\proj'), 'at e2e/a.spec.ts:1:1');
+  assert.equal(scrubPaths('at /home/ci/work/proj/e2e/a.spec.ts:1:1', '/home/ci/work/proj'), 'at e2e/a.spec.ts:1:1');
+});
+
+test('captures the code snippet without colour codes', () => {
+  const f = failures.find((x) => x.title.includes('login button'));
+  assert.ok((f?.codeSnippet.length ?? 0) > 0);
+  assert.ok(!/\u001b\[/.test(f?.codeSnippet ?? ''));
+  assert.ok(!f?.codeSnippet.includes('/home/claude'));
+});

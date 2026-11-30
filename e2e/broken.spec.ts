@@ -19,8 +19,8 @@ test.describe('Checks that are expected to fail', () => {
   });
 
   test('inventory page opens right after login', async ({ page }) => {
-    await login(page);
-    await expect(page.locator('.inventory_list')).toBeVisible({ timeout: 1 });
+    await login(page, 'performance_glitch_user');
+    await expect(page.locator('.inventory_list')).toBeVisible({ timeout: 1_000 });
   });
 
   test('prices sort low to high for the problem user', async ({ page }) => {
