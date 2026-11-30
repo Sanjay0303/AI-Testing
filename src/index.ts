@@ -4,7 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { parseReportFile } from './parser.js';
 import { SYSTEM_PROMPT, buildUserPrompt } from './prompt.js';
 import { renderMarkdown, writeSummary } from './report.js';
-import { DEFAULT_MODEL, anthropicComplete, triageAll, type Complete } from './triage.js';
+import { createProvider, modelFor, providerName } from './providers.js';
+import { triageAll, type Complete } from './triage.js';
 
 export interface RunOptions {
   reportPath: string;
@@ -41,7 +42,7 @@ async function main() {
     reportPath: arg('report', 'results/report.json'),
     outDir: arg('out', 'results'),
     maxFailures: Number(arg('max', process.env.MAX_FAILURES ?? '20')),
-    model: process.env.CLAUDE_MODEL || DEFAULT_MODEL,
+    model: `${providerName()} / ${modelFor(providerName())}`,
   };
 
   if (process.argv.includes('--dry-run')) {
@@ -53,12 +54,15 @@ async function main() {
     return;
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.error('ANTHROPIC_API_KEY is not set. Add it to .env (local) or GitHub Secrets (CI), or use --dry-run.');
+  let provider;
+  try {
+    provider = createProvider();
+  } catch (e) {
+    console.error(`${e instanceof Error ? e.message : e}\nSet the key in .env (local) or GitHub Secrets (CI), or use --dry-run.`);
     process.exit(1);
   }
 
-  const results = await run(opts, anthropicComplete(opts.model));
+  const results = await run(opts, provider.complete);
   const ok = results.filter((r) => r.triage).length;
   console.log(`Triaged ${ok}/${results.length} failures. Output in ${opts.outDir}/`);
 }

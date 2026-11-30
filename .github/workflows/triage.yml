@@ -32,6 +32,9 @@ jobs:
       - name: AI triage of failures
         if: always()
         env:
+          # Set a repository variable LLM_PROVIDER (gemini or anthropic) under Settings > Variables.
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_FAILURES: 20
         run: npm run triage

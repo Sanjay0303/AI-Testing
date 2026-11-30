@@ -1,6 +1,6 @@
-# AI-Assisted Test Failure Triage (Playwright + Claude API)
+# AI-Assisted Test Failure Triage (Playwright + LLM)
 
-A small TypeScript tool that reads a Playwright JSON report, sends each failed test to the Claude API, and publishes a **likely root cause + suggested next step** for every failure to the GitHub Actions job summary.
+A small TypeScript tool that reads a Playwright JSON report, sends each failed test to an LLM (Gemini free tier, a local Ollama model, or the Claude API), and publishes a **likely root cause + suggested next step** for every failure to the GitHub Actions job summary.
 
 It is meant to speed up the first look at a red pipeline. It does not replace an engineer: every result is a hint for a human reviewer.
 
@@ -10,7 +10,7 @@ It is meant to speed up the first look at a red pipeline. It does not replace an
 flowchart LR
   A[Playwright run] -->|results/report.json| B[parser.ts]
   B -->|failed + flaky tests<br/>ANSI stripped, stack trimmed| C[prompt.ts]
-  C --> D[Claude API]
+  C --> D[LLM provider<br/>Gemini / Ollama / Claude]
   D -->|JSON reply| E[Zod validation<br/>1 retry if invalid]
   E --> F[triage-results.json]
   E --> G[GitHub Actions<br/>job summary]
@@ -27,7 +27,8 @@ Categories: `LOCATOR_CHANGE`, `TIMING`, `TEST_DATA`, `ENVIRONMENT`, `PRODUCT_DEF
 | `e2e/broken.spec.ts` | 5 tests that fail on purpose, one per failure category |
 | `src/parser.ts` | Reads Playwright's JSON report and extracts failed/flaky tests |
 | `src/prompt.ts` | System prompt and per-failure prompt |
-| `src/triage.ts` | Claude call, JSON extraction, Zod validation, one retry, bounded concurrency |
+| `src/triage.ts` | JSON extraction, Zod validation, one retry, bounded concurrency, Claude client |
+| `src/providers.ts` | Provider switch: Gemini (REST, with 429 retry), Ollama (local), Claude |
 | `src/report.ts` | Markdown summary and GitHub job summary output |
 | `src/eval.ts` | Compares the AI's category with hand-labelled root causes |
 | `eval/expected.json` | The manual labels. Kept out of the prompt on purpose |
@@ -38,18 +39,27 @@ Categories: `LOCATOR_CHANGE`, `TIMING`, `TEST_DATA`, `ENVIRONMENT`, `PRODUCT_DEF
 ```bash
 npm ci
 npx playwright install chromium
-
-cp .env.example .env          # add your ANTHROPIC_API_KEY
+cp .env.example .env          # choose a provider and add its key (see below)
 
 npm run test:e2e              # produces results/report.json (some tests fail on purpose)
 npm run triage:dry            # prints exactly what would be sent, no API call, no cost
-npm run triage                # calls Claude, writes results/triage-summary.md
+npm run triage                # calls the LLM, writes results/triage-summary.md
 npm run eval                  # accuracy vs. the manual labels
 ```
 
-In CI, add `ANTHROPIC_API_KEY` under **Settings > Secrets and variables > Actions**. The workflow in `.github/workflows/triage.yml` runs the tests, triages the failures and writes the summary to the run page.
+### Choosing a provider (`LLM_PROVIDER` in `.env`)
 
-Model: defaults to `claude-sonnet-5-5`. Override with `CLAUDE_MODEL` (check the Anthropic docs for current model names; a smaller model is cheaper for this task).
+| Provider | Cost | Setup |
+|---|---|---|
+| `gemini` | Free tier (limits set by Google and can change) | Create a key at https://aistudio.google.com/apikey and set `GEMINI_API_KEY` |
+| `ollama` | Free, runs locally, nothing leaves your machine | Install Ollama, run `ollama pull llama3.2`, set `LLM_PROVIDER=ollama` |
+| `anthropic` | Paid API credit | Set `ANTHROPIC_API_KEY` |
+
+Model names are configurable (`GEMINI_MODEL`, `OLLAMA_MODEL`, `CLAUDE_MODEL`). Check each provider's docs for current names.
+
+In CI, add the matching secret (`GEMINI_API_KEY` or `ANTHROPIC_API_KEY`) under **Settings > Secrets and variables > Actions**, and optionally a variable `LLM_PROVIDER`. Ollama is for local runs only.
+
+> Free tiers may use prompts to improve the provider's products. Only demo data (saucedemo.com) is used here. Never point this at confidential logs.
 
 ## Design decisions
 
@@ -59,13 +69,13 @@ Model: defaults to `claude-sonnet-5-5`. Override with `CLAUDE_MODEL` (check the 
 - **Labels stay out of the prompt.** The expected categories live in `eval/expected.json` only, so the evaluation is not contaminated.
 - **Never fails the build.** Triage problems (API error, bad JSON) are reported per test. The job summary is still written.
 - **Cost control.** `MAX_FAILURES` (default 20) caps the number of API calls per run, and concurrency is limited to 3.
-- **Testable without the network.** The API call is injected as a function, so all unit tests use a stub.
+- **Provider-agnostic.** The model call is a plain function, so Gemini, Ollama and Claude are interchangeable adapters. All unit tests use stubs or a fake `fetch`, so no key or network is needed.
 
 ## Results
 
 > Fill this in from your own runs. Do not quote numbers you have not measured.
 
-| Run | Date | Model | Matches | Notes |
+| Run | Date | Provider / model | Matches | Notes |
 |---|---|---|---|---|
 | 1 |  |  | _ / 5 |  |
 | 2 |  |  | _ / 5 |  |
