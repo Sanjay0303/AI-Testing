@@ -1,0 +1,85 @@
+# AI-Assisted Test Failure Triage (Playwright + Claude API)
+
+A small TypeScript tool that reads a Playwright JSON report, sends each failed test to the Claude API, and publishes a **likely root cause + suggested next step** for every failure to the GitHub Actions job summary.
+
+It is meant to speed up the first look at a red pipeline. It does not replace an engineer: every result is a hint for a human reviewer.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Playwright run] -->|results/report.json| B[parser.ts]
+  B -->|failed + flaky tests<br/>ANSI stripped, stack trimmed| C[prompt.ts]
+  C --> D[Claude API]
+  D -->|JSON reply| E[Zod validation<br/>1 retry if invalid]
+  E --> F[triage-results.json]
+  E --> G[GitHub Actions<br/>job summary]
+  F --> H[eval.ts<br/>vs manual labels]
+```
+
+Categories: `LOCATOR_CHANGE`, `TIMING`, `TEST_DATA`, `ENVIRONMENT`, `PRODUCT_DEFECT`, `UNCLEAR`.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `e2e/stable.spec.ts` | 6 tests against [saucedemo.com](https://www.saucedemo.com) that should pass |
+| `e2e/broken.spec.ts` | 5 tests that fail on purpose, one per failure category |
+| `src/parser.ts` | Reads Playwright's JSON report and extracts failed/flaky tests |
+| `src/prompt.ts` | System prompt and per-failure prompt |
+| `src/triage.ts` | Claude call, JSON extraction, Zod validation, one retry, bounded concurrency |
+| `src/report.ts` | Markdown summary and GitHub job summary output |
+| `src/eval.ts` | Compares the AI's category with hand-labelled root causes |
+| `eval/expected.json` | The manual labels. Kept out of the prompt on purpose |
+| `test/` | Unit tests (no network, no API key needed) |
+
+## Quick start
+
+```bash
+npm ci
+npx playwright install chromium
+
+cp .env.example .env          # add your ANTHROPIC_API_KEY
+
+npm run test:e2e              # produces results/report.json (some tests fail on purpose)
+npm run triage:dry            # prints exactly what would be sent, no API call, no cost
+npm run triage                # calls Claude, writes results/triage-summary.md
+npm run eval                  # accuracy vs. the manual labels
+```
+
+In CI, add `ANTHROPIC_API_KEY` under **Settings > Secrets and variables > Actions**. The workflow in `.github/workflows/triage.yml` runs the tests, triages the failures and writes the summary to the run page.
+
+Model: defaults to `claude-sonnet-5-5`. Override with `CLAUDE_MODEL` (check the Anthropic docs for current model names; a smaller model is cheaper for this task).
+
+## Design decisions
+
+- **Structured output, validated.** The model must reply with JSON, which is checked against a Zod schema. An invalid reply gets one retry that includes the validation error. After that the failure is shown as "not triaged" instead of crashing the pipeline.
+- **Small, cleaned input.** Colour codes are stripped, stack traces keep only project frames (max 6), messages are capped at 2,000 characters and local paths are shortened. This keeps cost and noise down and avoids sending machine-specific data.
+- **Failure text is treated as untrusted.** The system prompt tells the model to ignore instructions inside error messages (error text can contain page content).
+- **Labels stay out of the prompt.** The expected categories live in `eval/expected.json` only, so the evaluation is not contaminated.
+- **Never fails the build.** Triage problems (API error, bad JSON) are reported per test. The job summary is still written.
+- **Cost control.** `MAX_FAILURES` (default 20) caps the number of API calls per run, and concurrency is limited to 3.
+- **Testable without the network.** The API call is injected as a function, so all unit tests use a stub.
+
+## Results
+
+> Fill this in from your own runs. Do not quote numbers you have not measured.
+
+| Run | Date | Model | Matches | Notes |
+|---|---|---|---|---|
+| 1 |  |  | _ / 5 |  |
+| 2 |  |  | _ / 5 |  |
+| 3 |  |  | _ / 5 |  |
+
+Add a screenshot of the GitHub Actions job summary here.
+
+## Limitations
+
+- Five labelled failures is a tiny sample, so accuracy figures are only indicative.
+- `PRODUCT_DEFECT` is the hardest label. The model cannot know the intended product behaviour, so a wrong test expectation can look like a product bug (and the other way around).
+- The tool sees the error and stack, not the DOM, trace or screenshot, so it can miss causes that only show up visually.
+- Do not point this at confidential logs. Error messages and URLs are sent to a third-party API.
+
+## What I learned
+
+> Write 3 or 4 honest sentences here after you have run it (for example: which category the model got wrong and why, what you changed in the prompt, what you would add next).

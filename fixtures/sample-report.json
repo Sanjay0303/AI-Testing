@@ -1,0 +1,554 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "playwright.config.ts"
+    ],
+    "configFile": "playwright.config.ts",
+    "rootDir": ".",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": ".",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": ".",
+        "snapshotDir": ".",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sample.spec.ts",
+      "file": "sample.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Checks that are expected to fail",
+          "file": "sample.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "user signs in with the login button",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4,
+                      "error": {
+                        "message": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')",
+                        "stack": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')\n    at sample.spec.ts:5:11",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 11,
+                          "line": 5
+                        },
+                        "snippet": " \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Checks that are expected to fail'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'user signs in with the login button'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m\"locator.click: Timeout 5000ms exceeded.\\nCall log:\\n  - waiting for locator('#login-btn')\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   test(\u001b[32m'login page loads from the staging address'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 8 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/'\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 11,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')\n\n  3 | test.describe('Checks that are expected to fail', () => {\n  4 |   test('user signs in with the login button', async () => {\n> 5 |     throw new Error(\"locator.click: Timeout 5000ms exceeded.\\nCall log:\\n  - waiting for locator('#login-btn')\");\n    |           ^\n  6 |   });\n  7 |   test('login page loads from the staging address', async () => {\n  8 |     throw new Error('page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/');\n    at sample.spec.ts:5:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:47:03.114Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-3a0f4-ns-in-with-the-login-button-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 11,
+                        "line": 5
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3,
+                      "error": {
+                        "message": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')",
+                        "stack": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')\n    at sample.spec.ts:5:11",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 11,
+                          "line": 5
+                        },
+                        "snippet": " \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Checks that are expected to fail'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'user signs in with the login button'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m\"locator.click: Timeout 5000ms exceeded.\\nCall log:\\n  - waiting for locator('#login-btn')\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   test(\u001b[32m'login page loads from the staging address'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 8 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/'\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 11,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#login-btn')\n\n  3 | test.describe('Checks that are expected to fail', () => {\n  4 |   test('user signs in with the login button', async () => {\n> 5 |     throw new Error(\"locator.click: Timeout 5000ms exceeded.\\nCall log:\\n  - waiting for locator('#login-btn')\");\n    |           ^\n  6 |   });\n  7 |   test('login page loads from the staging address', async () => {\n  8 |     throw new Error('page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/');\n    at sample.spec.ts:5:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-30T13:47:03.755Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-3a0f4-ns-in-with-the-login-button-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 11,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-5f0d9d5de6b42bc05d1e",
+              "file": "sample.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "login page loads from the staging address",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/",
+                        "stack": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/\n    at sample.spec.ts:8:11",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 11,
+                          "line": 8
+                        },
+                        "snippet": " \u001b[90m  6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m  7 |\u001b[39m   test(\u001b[32m'login page loads from the staging address'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  8 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  9 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m   test(\u001b[32m'user with saved credentials reaches the inventory page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 11 |\u001b[39m     expect(\u001b[32m'http://localhost/'\u001b[39m)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/inventory\\.html/\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 11,
+                            "line": 8
+                          },
+                          "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/\n\n   6 |   });\n   7 |   test('login page loads from the staging address', async () => {\n>  8 |     throw new Error('page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/');\n     |           ^\n   9 |   });\n  10 |   test('user with saved credentials reaches the inventory page', async () => {\n  11 |     expect('http://localhost/').toMatch(/inventory\\.html/);\n    at sample.spec.ts:8:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:47:04.373Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-c2451-ds-from-the-staging-address-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 11,
+                        "line": 8
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/",
+                        "stack": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/\n    at sample.spec.ts:8:11",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 11,
+                          "line": 8
+                        },
+                        "snippet": " \u001b[90m  6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m  7 |\u001b[39m   test(\u001b[32m'login page loads from the staging address'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  8 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  9 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m   test(\u001b[32m'user with saved credentials reaches the inventory page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 11 |\u001b[39m     expect(\u001b[32m'http://localhost/'\u001b[39m)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/inventory\\.html/\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 11,
+                            "line": 8
+                          },
+                          "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/\n\n   6 |   });\n   7 |   test('login page loads from the staging address', async () => {\n>  8 |     throw new Error('page.goto: net::ERR_NAME_NOT_RESOLVED at https://saucedemo-staging.invalid/');\n     |           ^\n   9 |   });\n  10 |   test('user with saved credentials reaches the inventory page', async () => {\n  11 |     expect('http://localhost/').toMatch(/inventory\\.html/);\n    at sample.spec.ts:8:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-30T13:47:04.975Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-c2451-ds-from-the-staging-address-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 11,
+                        "line": 8
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-7d1b343a2e925f2cc655",
+              "file": "sample.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "user with saved credentials reaches the inventory page",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 23,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m\n    at sample.spec.ts:11:33",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 33,
+                          "line": 11
+                        },
+                        "snippet": " \u001b[90m  9 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m   test(\u001b[32m'user with saved credentials reaches the inventory page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m     expect(\u001b[32m'http://localhost/'\u001b[39m)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/inventory\\.html/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 33,
+                            "line": 11
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m\n\n   9 |   });\n  10 |   test('user with saved credentials reaches the inventory page', async () => {\n> 11 |     expect('http://localhost/').toMatch(/inventory\\.html/);\n     |                                 ^\n  12 |   });\n  13 | });\n  14 |\n    at sample.spec.ts:11:33"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:47:05.574Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-f12ae--reaches-the-inventory-page-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 33,
+                        "line": 11
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 13,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m\n    at sample.spec.ts:11:33",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 33,
+                          "line": 11
+                        },
+                        "snippet": " \u001b[90m  9 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m   test(\u001b[32m'user with saved credentials reaches the inventory page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m     expect(\u001b[32m'http://localhost/'\u001b[39m)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/inventory\\.html/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 33,
+                            "line": 11
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/inventory\\.html/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost/\"\u001b[39m\n\n   9 |   });\n  10 |   test('user with saved credentials reaches the inventory page', async () => {\n> 11 |     expect('http://localhost/').toMatch(/inventory\\.html/);\n     |                                 ^\n  12 |   });\n  13 | });\n  14 |\n    at sample.spec.ts:11:33"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-30T13:47:06.207Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Checks-that-are-exp-f12ae--reaches-the-inventory-page-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 33,
+                        "line": 11
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-aae4ca4a6af5beeb5f08",
+              "file": "sample.spec.ts",
+              "line": 10,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Stable checks",
+          "file": "sample.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "standard user can log in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:47:06.838Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-ae37ecb175401afc1088",
+              "file": "sample.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "cart badge appears after a slow update",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at sample.spec.ts:21:28",
+                        "location": {
+                          "file": "sample.spec.ts",
+                          "column": 28,
+                          "line": 21
+                        },
+                        "snippet": " \u001b[90m 19 |\u001b[39m   test(\u001b[32m'cart badge appears after a slow update'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {\n \u001b[90m 20 |\u001b[39m     \u001b[90m// fails on first attempt, passes on retry -> reported as flaky\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m     expect(testInfo\u001b[33m.\u001b[39mretry)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "sample.spec.ts",
+                            "column": 28,
+                            "line": 21
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  19 |   test('cart badge appears after a slow update', async ({}, testInfo) => {\n  20 |     // fails on first attempt, passes on retry -> reported as flaky\n> 21 |     expect(testInfo.retry).toBeGreaterThan(0);\n     |                            ^\n  22 |   });\n  23 | });\n  24 |\n    at sample.spec.ts:21:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:47:06.909Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "test-results/sample-Stable-checks-cart-badge-appears-after-a-slow-update-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "sample.spec.ts",
+                        "column": 28,
+                        "line": 21
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-30T13:47:07.535Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-57f4399fa4f9680e4e25",
+              "file": "sample.spec.ts",
+              "line": 19,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T13:47:02.454Z",
+    "duration": 5179.598,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 1
+  }
+}

@@ -1,0 +1,49 @@
+name: Playwright tests + AI triage
+
+# push + manual only: secrets are not available to pull requests from forks.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+
+      - run: npx playwright install --with-deps chromium
+
+      # The demo suite contains tests that fail on purpose, so don't stop the job here.
+      - name: Run Playwright tests
+        run: npx playwright test
+        continue-on-error: true
+
+      - name: AI triage of failures
+        if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_FAILURES: 20
+        run: npm run triage
+
+      - name: Score triage against manual labels
+        if: always()
+        run: npm run eval >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            results/
+            playwright-report/

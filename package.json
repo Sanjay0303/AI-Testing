@@ -1,0 +1,28 @@
+{
+  "name": "ai-failure-triage",
+  "version": "0.1.0",
+  "description": "Triage Playwright test failures with the Claude API and publish the result to the GitHub Actions job summary",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:unit": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "triage": "tsx src/index.ts",
+    "triage:dry": "tsx src/index.ts --dry-run",
+    "eval": "tsx src/eval.ts"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

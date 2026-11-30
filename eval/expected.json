@@ -1,0 +1,7 @@
+{
+  "Checks that are expected to fail › user signs in with the login button": "LOCATOR_CHANGE",
+  "Checks that are expected to fail › user with saved credentials reaches the inventory page": "TEST_DATA",
+  "Checks that are expected to fail › inventory page opens right after login": "TIMING",
+  "Checks that are expected to fail › prices sort low to high for the problem user": "PRODUCT_DEFECT",
+  "Checks that are expected to fail › login page loads from the staging address": "ENVIRONMENT"
+}
