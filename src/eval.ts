@@ -1,7 +1,11 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Category, TriageResult } from './types.js';
 
 // Compares the tool's output with hand-labelled root causes (eval/expected.json).
+if (!existsSync('results/triage-results.json')) {
+  console.error('results/triage-results.json not found. The triage step has to succeed before eval can run (check its log).');
+  process.exit(1);
+}
 const expected = JSON.parse(readFileSync('eval/expected.json', 'utf8')) as Record<string, Category>;
 const results = JSON.parse(readFileSync('results/triage-results.json', 'utf8')) as TriageResult[];
 

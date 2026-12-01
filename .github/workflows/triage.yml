@@ -30,6 +30,7 @@ jobs:
         continue-on-error: true
 
       - name: AI triage of failures
+        id: triage
         if: always()
         env:
           # Set a repository variable LLM_PROVIDER (gemini or anthropic) under Settings > Variables.
@@ -40,7 +41,7 @@ jobs:
         run: npm run triage
 
       - name: Score triage against manual labels
-        if: always()
+        if: always() && steps.triage.outcome == 'success'
         run: npm run eval >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
